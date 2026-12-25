@@ -1,0 +1,280 @@
+{
+  "info": {
+    "_postman_id": "a4b8c9d0-1234-4567-89ab-cdef01234567",
+    "name": "JSONPlaceholder API Testing - Assignment 4",
+    "description": "Automated functional API tests for JSONPlaceholder REST API covering GET, POST, PUT, and DELETE endpoints with status code, response time, schema, and field-value assertions.\n\nAuthor: Muhammad Saad Khan\nProgram: 10Pearls SHINE QA Internship",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Retrieve All Posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is less than 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Response is a non-empty JSON array', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
+              "    pm.expect(jsonData.length).to.eql(100);",
+              "});",
+              "",
+              "pm.test('First post contains required fields (userId, id, title, body)', function () {",
+              "    const firstPost = pm.response.json()[0];",
+              "    pm.expect(firstPost).to.have.all.keys('userId', 'id', 'title', 'body');",
+              "    pm.expect(firstPost.id).to.be.a('number');",
+              "    pm.expect(firstPost.userId).to.be.a('number');",
+              "    pm.expect(firstPost.title).to.be.a('string').and.not.empty;",
+              "    pm.expect(firstPost.body).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Retrieves the full list of 100 posts from JSONPlaceholder and validates status code, response time, array structure, and required keys."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Retrieve Single Post (ID 1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is less than 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Response contains expected post fields and data types', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "    pm.expect(jsonData).to.have.all.keys('userId', 'id', 'title', 'body');",
+              "    pm.expect(jsonData.id).to.eql(1);",
+              "    pm.expect(jsonData.userId).to.eql(1);",
+              "    pm.expect(jsonData.title).to.be.a('string').and.not.empty;",
+              "    pm.expect(jsonData.body).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        },
+        "description": "Retrieves a single post by ID (default: 1) and validates exact field values and types."
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Create New Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test('Response time is less than 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Created post echoes submitted payload and assigns an id', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "    pm.expect(jsonData).to.have.all.keys('id', 'title', 'body', 'userId');",
+              "    pm.expect(jsonData.title).to.eql('QA API Testing Post');",
+              "    pm.expect(jsonData.body).to.eql('Automated POST request validation via Postman for 10Pearls SHINE Assignment 4.');",
+              "    pm.expect(jsonData.userId).to.eql(1);",
+              "    pm.expect(jsonData.id).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"QA API Testing Post\",\n    \"body\": \"Automated POST request validation via Postman for 10Pearls SHINE Assignment 4.\",\n    \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Creates a new post resource and validates HTTP 201 status, response structure, and echoed payload."
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Update Existing Post (ID 1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is less than 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Updated post reflects new values', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "    pm.expect(jsonData).to.have.all.keys('id', 'title', 'body', 'userId');",
+              "    pm.expect(jsonData.id).to.eql(1);",
+              "    pm.expect(jsonData.title).to.eql('Updated QA API Testing Post');",
+              "    pm.expect(jsonData.body).to.eql('Updated body verified via Postman PUT request.');",
+              "    pm.expect(jsonData.userId).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"id\": 1,\n    \"title\": \"Updated QA API Testing Post\",\n    \"body\": \"Updated body verified via Postman PUT request.\",\n    \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        },
+        "description": "Updates an existing post (ID 1) and validates HTTP 200 status and updated field values."
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Remove Post (ID 1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is less than 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Response body is an empty JSON object', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object').and.to.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{postId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{postId}}"
+          ]
+        },
+        "description": "Deletes post ID 1 and validates HTTP 200 status, response time, and empty JSON response."
+      },
+      "response": []
+    }
+  ]
+}
